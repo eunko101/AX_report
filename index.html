@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COWAY USA AX 조직 역량 분석 대시보드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --bg-warm: #FDFCF9;
+            --card-white: #FFFFFF;
+            --text-charcoal: #2D3436;
+            --accent-gold: #D4AF37;
+            --accent-blue: #4A90E2;
+            --neutral-border: #E8E3D9;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--text-charcoal);
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .card-elevation {
+            background: var(--card-white);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--neutral-border);
+            padding: 1.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .card-elevation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(253, 252, 249, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--neutral-border);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2D3436 0%, #4A90E2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Chosen Palette: Warm Neutral Harmony (Background: #FDFCF9, Text: #2D3436, Accents: #D4AF37 Gold, #4A90E2 Blue) -->
+<!-- Application Structure Plan:
+    1. Header: Date and Title.
+    2. Executive KPIs: N=115, Knowledge Avg, Prompt Avg, Workflow Avg.
+    3. Headquarters Performance: Side-by-side comparison of HQ scores.
+    4. Deep Dive: Bottlenecks (Pain Points) and Current Usage Patterns.
+    5. Expectations: Learning demands and anticipated impact.
+    6. Strategic Summary: Key Implications for the client.
+-->
+<!-- Visualization & Content Choices:
+    - Overall Score Radar: Competency Diagnosis (Radar Chart).
+    - HQ Score Comparison: Ranking (Ordered Bar Chart).
+    - Bottlenecks: Organize (Horizontal Bar Chart).
+    - Usage Distribution: Inform (Donut Chart).
+    - Confirmation: NO SVG or Mermaid JS used. All visuals use Canvas via Chart.js.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<nav class="sticky-nav py-4 px-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl font-black gradient-text">COWAY USA AX</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium">
+            <a href="#overall" class="hover:text-accent-blue transition-colors">종합 진단</a>
+            <a href="#hq" class="hover:text-accent-blue transition-colors">본부별 분석</a>
+            <a href="#bottleneck" class="hover:text-accent-blue transition-colors">업무 병목</a>
+            <a href="#implications" class="text-accent-blue font-bold">핵심 시사점</a>
+        </div>
+    </div>
+</nav>
+
+<header class="py-16 px-6 max-w-7xl mx-auto">
+    <div class="text-center">
+        <p class="text-accent-gold font-bold tracking-widest uppercase mb-2">Organizational AI Transformation Report</p>
+        <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">조직의 AX 역량 분석 리포트</h1>
+        <div class="flex justify-center space-x-4 text-gray-500">
+            <span>진단 대상: 임직원 115명</span>
+            <span>|</span>
+            <span>기간: 2026년 4월</span>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 pb-24 space-y-12">
+    
+    <!-- Part 1: Overall KPIs -->
+    <section id="overall" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="card-elevation flex flex-col justify-center items-center text-center">
+            <span class="text-sm font-bold text-gray-400 uppercase mb-2">응답 규모</span>
+            <span class="text-4xl font-black text-accent-blue">115명</span>
+        </div>
+        <div class="card-elevation flex flex-col justify-center items-center text-center">
+            <span class="text-sm font-bold text-gray-400 uppercase mb-2">AI 지식 평균</span>
+            <span class="text-4xl font-black text-gray-800">6.13<span class="text-xl"> / 8</span></span>
+        </div>
+        <div class="card-elevation flex flex-col justify-center items-center text-center">
+            <span class="text-sm font-bold text-gray-400 uppercase mb-2">프롬프트 역량</span>
+            <span class="text-4xl font-black text-gray-800">5.16<span class="text-xl"> / 10</span></span>
+        </div>
+        <div class="card-elevation flex flex-col justify-center items-center text-center">
+            <span class="text-sm font-bold text-gray-400 uppercase mb-2">워크플로우 설계</span>
+            <span class="text-4xl font-black text-gray-800">5.91<span class="text-xl"> / 10</span></span>
+        </div>
+    </section>
+
+    <!-- Part 2: Competency & Distribution -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="card-elevation">
+            <h3 class="text-xl font-bold mb-6 border-l-4 border-accent-gold pl-3">종합 AI 역량 진단 (4개 파트)</h3>
+            <div class="chart-container">
+                <canvas id="overallRadarChart"></canvas>
+            </div>
+            <p class="mt-6 text-sm text-gray-600 leading-relaxed">
+                전반적인 리터러시는 양호하지만, <strong>원샷 프롬프팅(59.1%)</strong> 및 <strong>페르소나 설정(63.5%)</strong>과 같은 심화 논리 구조 이해도는 개선이 필요합니다.
+            </p>
+        </div>
+        <div class="card-elevation">
+            <h3 class="text-xl font-bold mb-6 border-l-4 border-accent-blue pl-3">현재 AI 활용 현황 (Usage Status)</h3>
+            <div class="chart-container">
+                <canvas id="usageDonutChart"></canvas>
+            </div>
+            <p class="mt-6 text-sm text-gray-600 leading-relaxed">
+                현재 AI는 주로 <strong>정보 검색(90명)</strong> 및 <strong>번역(75명)</strong> 도구로 소비되고 있습니다. 시스템적인 자동화 단계 진입이 목표입니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- Part 3: Headquarters Analysis -->
+    <section id="hq" class="space-y-6">
+        <h2 class="text-3xl font-black mb-8">본부별 분석 (Headquarters Performance)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <div class="card-elevation">
+                <h3 class="text-lg font-bold mb-4">본부별 종합 점수 (30점 만점)</h3>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="hqBarChart"></canvas>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="p-6 bg-blue-50 border border-blue-100 rounded-xl">
+                    <span class="inline-block px-2 py-1 bg-blue-500 text-white text-xs font-bold rounded mb-2">BEST GROUP</span>
+                    <h4 class="text-xl font-bold mb-2">Business Support 본부 (8명)</h4>
+                    <p class="text-sm text-gray-700">종합 점수 <strong>24.57</strong>로 가장 높은 실무 활용력을 보유하고 있습니다. 사내 AI Trainer로 활용하기 적합한 그룹입니다.</p>
+                </div>
+                <div class="p-6 bg-red-50 border border-red-100 rounded-xl">
+                    <span class="inline-block px-2 py-1 bg-red-500 text-white text-xs font-bold rounded mb-2">FOCUS GROUP</span>
+                    <h4 class="text-xl font-bold mb-2">CS Dept (46명)</h4>
+                    <p class="text-sm text-gray-700">종합 점수 <strong>12.74</strong>로 기초적 자료 탐색의 비효율을 해결하기 위한 기초 교육이 최우선입니다.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-gray-50 border rounded-xl">
+                        <p class="text-xs font-bold text-gray-400 mb-1">Sales Dept (41명)</p>
+                        <p class="text-lg font-black">20.29</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 border rounded-xl">
+                        <p class="text-xs font-bold text-gray-400 mb-1">Business Mgmt (15명)</p>
+                        <p class="text-lg font-black">20.20</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Part 4: Bottlenecks & Expectations -->
+    <section id="bottleneck" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="card-elevation">
+            <h3 class="text-xl font-bold mb-6 border-l-4 border-red-500 pl-3">업무상 병목 파악 (Bottlenecks)</h3>
+            <div class="chart-container">
+                <canvas id="bottleneckChart"></canvas>
+            </div>
+            <div class="mt-6 grid grid-cols-2 gap-4">
+                <div class="p-3 bg-red-50 rounded-lg">
+                    <p class="text-xs font-bold text-red-400 uppercase">Top Error Cause</p>
+                    <p class="text-sm font-bold">수치 입력 (42명)</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="text-xs font-bold text-gray-400 uppercase">Review Habit</p>
+                    <p class="text-sm font-bold">95% 수정/검증 후 사용</p>
+                </div>
+            </div>
+        </div>
+        <div class="card-elevation">
+            <h3 class="text-xl font-bold mb-6 border-l-4 border-green-500 pl-3">기대 효과 및 학습 수요 (Expectations)</h3>
+            <div class="chart-container">
+                <canvas id="expectationChart"></canvas>
+            </div>
+            <div class="mt-6 grid grid-cols-2 gap-4">
+                <div class="p-3 bg-green-50 rounded-lg text-center">
+                    <p class="text-lg font-black">79명</p>
+                    <p class="text-xs font-bold text-green-600">데이터 정리 학습 희망</p>
+                </div>
+                <div class="p-3 bg-green-50 rounded-lg text-center">
+                    <p class="text-lg font-black">69명</p>
+                    <p class="text-xs font-bold text-green-600">반복 업무 자동화 희망</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Part 5: Implications -->
+    <section id="implications" class="bg-gray-900 text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+        <h2 class="text-3xl font-black mb-10 text-center text-accent-gold underline underline-offset-8">핵심 시사점 (Key Implications)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                    <span class="text-2xl">🚀</span>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">업무상 병목 파악</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            "비슷한 내용 반복 작성(30명)"과 "반복 문의 대응(28명)"이 비효율의 핵심입니다. 특히 <strong>수치 입력(42명)</strong> 오류가 압도적이며, 데이터 핸들링 역량 강화가 시급합니다.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <span class="text-2xl">🔍</span>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">현재 AI 활용 수준 진단</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            검색(78%)과 번역(65%) 편중을 탈피해야 합니다. 95%의 인원이 수동 검토를 수행하여 <strong>환각 현상</strong>에 대한 경계심은 높으나, 결과 형식 지정(42%) 등 고급 기술 활용은 부재합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                    <span class="text-2xl">📈</span>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">기대 효과 및 학습 수요</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            임직원은 <strong>시간 절약(35명)</strong>을 가장 큰 목표로 둡니다. 데이터 정리(79명)와 자동화(69명)에 대한 강력한 학습 의지는 AX 성공 가능성을 시사합니다.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <span class="text-2xl">💡</span>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">최종 결언</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            조직원들은 페인 포인트를 명확히 인지하고 있습니다. 이론보다는 <strong>데이터 기반 자동화 기술</strong>이라는 실질적 솔루션을 제공하는 것이 최우선입니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="py-12 border-t border-neutral-border text-center text-gray-400 text-xs">
+    <p>© 2026 모두의연구소. All rights reserved.</p>
+</footer>
+
+<script>
+    // Utility for Label Wrapping (16 chars)
+    function wrapLabel(label) {
+        if (typeof label !== 'string') return label;
+        if (label.length <= 16) return label;
+        const words = label.split(' ');
+        let result = [];
+        let currentLine = '';
+        words.forEach(word => {
+            if ((currentLine + word).length > 16) {
+                result.push(currentLine.trim());
+                currentLine = word + ' ';
+            } else {
+                currentLine += word + ' ';
+            }
+        });
+        if (currentLine) result.push(currentLine.trim());
+        return result;
+    }
+
+    // Chart Options Configuration
+    const chartDefaults = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        return Array.isArray(label) ? label.join(' ') : label;
+                    }
+                }
+            }
+        }
+    };
+
+    // 1. Overall Competency Radar
+    const radarCtx = document.getElementById('overallRadarChart').getContext('2d');
+    new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+            labels: ['AI 지식', '프롬프트 역량', '워크플로우 설계', '활용 지표'].map(wrapLabel),
+            datasets: [{
+                label: '조직 평균 역량',
+                data: [6.13*10, 5.16*10, 5.91*10, 65], // Normalized to 100
+                backgroundColor: 'rgba(74, 144, 226, 0.2)',
+                borderColor: '#4A90E2',
+                pointBackgroundColor: '#4A90E2',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            ...chartDefaults,
+            scales: {
+                r: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { display: false }
+                }
+            }
+        }
+    });
+
+    // 2. Usage Distribution Donut
+    const donutCtx = document.getElementById('usageDonutChart').getContext('2d');
+    new Chart(donutCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['정보 검색 (90명)', '외국어 번역 (75명)', '기타 단순 활용'].map(wrapLabel),
+            datasets: [{
+                data: [90, 75, 25],
+                backgroundColor: ['#4A90E2', '#D4AF37', '#E8E3D9'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            ...chartDefaults,
+            cutout: '70%',
+            plugins: {
+                ...chartDefaults.plugins,
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // 3. HQ Score Bar Chart
+    const hqCtx = document.getElementById('hqBarChart').getContext('2d');
+    new Chart(hqCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Retail Sales', 'Business Support', 'Sales Dept', 'Business Management', 'CS Dept'].map(wrapLabel),
+            datasets: [{
+                label: '종합 점수 (30점 만점)',
+                data: [26.75, 24.57, 20.29, 20.20, 12.74],
+                backgroundColor: (context) => {
+                    const index = context.dataIndex;
+                    if (index === 1) return '#4A90E2';
+                    if (index === 4) return '#FF6B6B';
+                    return '#B2BEC3';
+                },
+                borderRadius: 8
+            }]
+        },
+        options: {
+            ...chartDefaults,
+            indexAxis: 'y',
+            scales: {
+                x: { beginAtZero: true, max: 30 }
+            }
+        }
+    });
+
+    // 4. Bottlenecks Horizontal Bar
+    const bneckCtx = document.getElementById('bottleneckChart').getContext('2d');
+    new Chart(bneckCtx, {
+        type: 'bar',
+        data: {
+            labels: ['수치 입력 오류 (42명)', '비슷한 내용 반복 작성 (30명)', '반복 문의 대응 (28명)'].map(wrapLabel),
+            datasets: [{
+                label: '응답자 수',
+                data: [42, 30, 28],
+                backgroundColor: '#FF6B6B',
+                borderRadius: 5
+            }]
+        },
+        options: {
+            ...chartDefaults,
+            indexAxis: 'y',
+            scales: {
+                x: { beginAtZero: true }
+            }
+        }
+    });
+
+    // 5. Expectations Bar Chart
+    const expCtx = document.getElementById('expectationChart').getContext('2d');
+    new Chart(expCtx, {
+        type: 'bar',
+        data: {
+            labels: ['데이터 정리 학습', '반복업무 자동화', '시간 절약 기대', '자료정리 속도향상'].map(wrapLabel),
+            datasets: [{
+                label: '인원수',
+                data: [79, 69, 35, 27],
+                backgroundColor: '#10AC84',
+                borderRadius: 5
+            }]
+        },
+        options: {
+            ...chartDefaults,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
